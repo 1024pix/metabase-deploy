@@ -19,6 +19,18 @@
             "depNameTemplate": "1024pix/metabase-buildpack",
             "datasourceTemplate": "github-tags",
             "extractVersionTemplate": "v(?<version>.*)"
+        },
+        {
+            "customType": "regex",
+            "managerFilePatterns": [
+                "/^.buildpacks$/"
+            ],
+            "matchStrings": [
+                "https://github.com/Scalingo/buildpack-jvm-common#v(?<currentValue>\\S+)\\n?"
+            ],
+            "depNameTemplate": "Scalingo/buildpack-jvm-common",
+            "datasourceTemplate": "github-tags",
+            "extractVersionTemplate": "v(?<version>.*-scalingo)"
         }
     ]
 }
