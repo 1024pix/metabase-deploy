@@ -26,11 +26,11 @@
                 "/^.buildpacks$/"
             ],
             "matchStrings": [
-                "https://github.com/Scalingo/buildpack-jvm-common#v(?<currentValue>\\S+)\\n?"
+                "https://github.com/Scalingo/buildpack-jvm-common#v(?<currentValue>\\d+)-scalingo\\n?"
             ],
             "depNameTemplate": "Scalingo/buildpack-jvm-common",
             "datasourceTemplate": "github-tags",
-            "extractVersionTemplate": "v(?<version>.*-scalingo)"
+            "extractVersionTemplate": "^v(?<version>\\d+)-scalingo$"
         }
     ]
 }
