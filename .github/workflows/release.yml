@@ -1,0 +1,24 @@
+name: release
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write # necessary for writing comment on PR
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: 1024pix/pix-actions/release@44ba0bb3203afb06ac7236c7ada6d46df4df22e8 # main
+        id: semantic
+        with:
+          hasNpmPackages: false
+          changelogTitle: '# Pix Metabase Changelog'
+        env:
+          GITHUB_TOKEN: ${{ secrets.PIX_SERVICE_ACTIONS_TOKEN }}
